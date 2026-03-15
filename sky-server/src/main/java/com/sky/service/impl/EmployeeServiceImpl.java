@@ -88,9 +88,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         // 修改时间
         employee.setUpdateTime(LocalDateTime.now());
         // 设置记录创建人
-
         employee.setCreateUser(BaseContext.getCurrentId());
-
         // 设置记录修改人
         employee.setUpdateUser(BaseContext.getCurrentId());
 
@@ -105,13 +103,69 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
+
         // 开始分页查询
         PageHelper.startPage(employeePageQueryDTO.getPage(),employeePageQueryDTO.getPageSize());
+
         // 调用分页查询方法
         Page<Employee> page = employeeMapper.pageQuery(employeePageQueryDTO);
+
         // 返回结果
         PageResult pageResult = new PageResult(page.getTotal(),page.getResult());
         return pageResult;
+    }
+
+    /**
+     * 启用禁用员工账号
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        // 构建员工对象
+        final Employee build = Employee.builder()
+                .status(status)
+                .id(id)
+                .updateTime(LocalDateTime.now())
+                .updateUser(BaseContext.getCurrentId())
+                .build();
+        employeeMapper.update(build);
+    }
+
+    /**
+     * 实现员工修改
+     * @param employeeDTO
+     */
+
+    @Override
+    public void updateEmployee(EmployeeDTO employeeDTO) {
+        // 构建员工对象
+        final Employee build = Employee.builder()
+                .id(employeeDTO.getId())
+                .name(employeeDTO.getName())
+                .phone(employeeDTO.getPhone())
+                .idNumber(employeeDTO.getIdNumber())
+                .sex(employeeDTO.getSex())
+                .username(employeeDTO.getUsername())
+                .updateTime(LocalDateTime.now())
+                .updateUser(BaseContext.getCurrentId())
+                .build();
+        employeeMapper.update(build);
+    }
+
+    /**
+     * 通过id 获取员工信息
+     * @param id
+     * @return
+     */
+
+    @Override
+    public Employee getById(Long id) {
+
+        Employee employee= employeeMapper.getById(id);
+        // 对密码进行加密
+        employee.setPassword("****");
+        return employee;
     }
 
 
