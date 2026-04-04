@@ -42,7 +42,7 @@ public interface EmployeeMapper {
     void update(Employee employee);
 
     /**
-     * 通过id查询员工信息
+     * 通过id查询员工信息.
      * @param id
      * @return
      */
